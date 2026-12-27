@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-27T19:00:00Z", "trace_id": "tr_001", "model": "gpt-4.1-mini", "prompt": "Summarize ticket status", "response": "Ticket is awaiting review."}
+{"timestamp": "2026-12-27T19:01:00Z", "trace_id": "tr_002", "model": "claude-sonnet-4", "prompt": "Check compliance gate", "response": "All required fields present."}

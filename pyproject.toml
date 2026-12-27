@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-security-eu-compliance-cli"
+version = "0.1.0"
+description = "Zero-dependency Python CLI & GitHub Action to audit MCP tool schemas, redact EU AI Act Art. 12 LLM logs with SHA-256 hash chains, scan n8n workflows, and check NIS2 security headers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["mcp", "model-context-protocol", "eu-ai-act", "nis2", "security", "n8n", "prompt-injection", "devsecops"]
+
+[project.urls]
+Homepage = "https://github.com/VirilePeak/mcp-security-eu-compliance-cli"
+Repository = "https://github.com/VirilePeak/mcp-security-eu-compliance-cli"
+"Browser Tools" = "https://pnlagents.com/tools/"
+
+[project.scripts]
+mcp-eu-audit = "mcp_eu_audit:main"
+
+[tool.setuptools]
+py-modules = ["mcp_eu_audit"]

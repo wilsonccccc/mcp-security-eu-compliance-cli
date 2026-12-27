@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test-and-dogfood:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Dogfood CLI on clean examples
+        run: |
+          python3 mcp_eu_audit.py mcp-schema examples/sample_mcp_tools.json --strict --json
+          python3 mcp_eu_audit.py eu-ai-act-redact examples/sample_llm_logs.jsonl --strict --json
+          python3 mcp_eu_audit.py n8n-workflow examples/sample_n8n_workflow.json --strict --json
+          python3 mcp_eu_audit.py nis2-headers examples/sample_headers.txt --offline-file --strict --json

@@ -1,0 +1,22 @@
+{
+  "name": "Authenticated Lead Intake",
+  "nodes": [
+    {
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "path": "intake",
+        "authentication": "headerAuth"
+      }
+    },
+    {
+      "name": "Notify API",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "url": "https://api.example.com/v1/events",
+        "method": "POST"
+      }
+    }
+  ],
+  "connections": {}
+}

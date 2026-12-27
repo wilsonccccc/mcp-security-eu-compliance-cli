@@ -1,0 +1,27 @@
+name: "MCP Security & EU Compliance Audit"
+description: "Zero-dependency Python CLI to audit MCP tool schemas, EU AI Act Art. 12 JSONL logs, n8n workflows, and NIS2 HTTP headers."
+inputs:
+  command:
+    description: "Subcommand: mcp-schema | eu-ai-act-redact | n8n-workflow | nis2-headers"
+    required: true
+  target:
+    description: "File path or public https:// URL to audit"
+    required: true
+  strict:
+    description: "Fail the workflow (exit 1) when findings are detected"
+    required: false
+    default: "true"
+  json:
+    description: "Emit machine-readable JSON output"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Run mcp-eu-audit
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.command }}" "${{ inputs.target }}")
+        if [ "${{ inputs.strict }}" = "true" ]; then ARGS+=("--strict"); fi
+        if [ "${{ inputs.json }}" = "true" ]; then ARGS+=("--json"); fi
+        python3 "${{ github.action_path }}/mcp_eu_audit.py" "${ARGS[@]}"
