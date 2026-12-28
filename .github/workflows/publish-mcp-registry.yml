@@ -1,0 +1,49 @@
+name: Publish MCP Registry
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Self-test MCP server
+        run: python3 mcp_security_server.py --self-test
+
+      - name: Build .mcpb bundle and server.json
+        run: python3 build_mcpb.py
+
+      - name: Upload bundle to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME:-v0.2.0}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG — Official MCP Server & CLI" --notes "Zero-dependency MCP server & CLI for EU AI Act Art.12, NIS2 headers, MCP schemas, prompt injection, and GitHub Actions SHA-pin audits. Free browser tools: https://pnlagents.com/tools/"
+          fi
+          gh release upload "$TAG" mcp-security-eu-compliance.mcpb --clobber
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          chmod +x mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/mcp-publisher
+
+      - name: Validate and publish to Official MCP Registry
+        run: |
+          mcp-publisher validate server.json
+          mcp-publisher login github-oidc
+          mcp-publisher publish server.json

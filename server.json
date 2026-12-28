@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.VirilePeak/mcp-security-eu-compliance",
+  "title": "MCP Security, EU AI Act & NIS2 Auditor",
+  "description": "Zero-dep MCP server: EU AI Act Art.12 log redaction, NIS2 headers, schema & CI SHA-pin audits.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/VirilePeak/mcp-security-eu-compliance-cli",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/VirilePeak/mcp-security-eu-compliance-cli/releases/download/v0.2.0/mcp-security-eu-compliance.mcpb",
+      "fileSha256": "16c10c1e170e0de7819b5f7242afd98389486d20d7469ecefff693db439ad7b0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

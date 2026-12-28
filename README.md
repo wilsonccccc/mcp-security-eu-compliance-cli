@@ -6,6 +6,25 @@ Zero-dependency Python 3.9+ CLI & GitHub Action to audit **MCP tool schemas**, r
 - **CI-ready:** strict exit codes (`0` pass, `1` findings under `--strict`, `2` usage/input error) and `--json` output on every command.
 - **SSRF-safe:** live `nis2-headers` scans enforce HTTPS and reject private, loopback, and link-local IP targets.
 
+## Official MCP Server (`io.github.VirilePeak/mcp-security-eu-compliance`)
+
+Run directly as a zero-dependency **Model Context Protocol (MCP)** stdio server exposing 5 deterministic tools (`redact_eu_ai_act_art12_logs`, `audit_nis2_security_headers`, `validate_mcp_tool_json_schema`, `scan_prompt_injection_and_mcp_poisoning`, `audit_github_actions_sha_pins`):
+
+```json
+{
+  "mcpServers": {
+    "mcp-security-eu-compliance": {
+      "command": "python3",
+      "args": ["-u", "/path/to/mcp-security-eu-compliance-cli/mcp_security_server.py"]
+    }
+  }
+}
+```
+
+- **Self-test MCP JSON-RPC round-trip:** `python3 mcp_security_server.py --self-test`
+- **Official MCP Registry:** `https://registry.modelcontextprotocol.io/v0.1/servers?search=mcp-security-eu-compliance`
+- **One-click `.mcpb` bundle:** download `mcp-security-eu-compliance.mcpb` from [Releases](https://github.com/VirilePeak/mcp-security-eu-compliance-cli/releases).
+
 ## Quickstart
 
 ```bash
