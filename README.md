@@ -1,5 +1,7 @@
 # mcp-security-eu-compliance-cli
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-virilepeak-mcp-security-eu-compliance-cli-ebd47662/badge.svg)](https://www.tensorblock.co/mcp/servers/github-virilepeak-mcp-security-eu-compliance-cli-ebd47662)
+
 Zero-dependency Python 3.9+ CLI & GitHub Action to audit **MCP tool schemas**, redact **EU AI Act Art. 12 LLM logs** (with tamper-evident SHA-256 hash chains), scan **n8n workflow JSON**, and verify **NIS2 Art. 21 HTTP security headers**.
 
 - **Zero pip dependencies:** pure Python 3.9+ standard library (`mcp_eu_audit.py`).
